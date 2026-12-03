@@ -1,41 +1,42 @@
-# CLASSS Projects — Vercel-ready website
+# CLASSS Projects — static launch website
 
-## Deploy using GitHub
+A custom React engineering-project catalogue with an original CLASSS logo, a light charcoal/red design and direct WhatsApp enquiries.
 
-1. Extract this project ZIP.
-2. Upload the contents of the `classsprojects-vercel` folder to a new GitHub repository. `package.json` and `vercel.json` should be in the repository root.
-3. In Vercel select Add New → Project and import that repository.
-4. Framework Preset: Other. Root Directory: repository root. Node.js: 24.x.
-5. Build settings are included in `vercel.json`: Install Command `npm ci`, Build Command `npm run build`, Output Directory `dist`.
-6. Click Deploy. Vercel provides a hosted URL.
-7. To use `classsprojects.in`, add it under the project's Settings → Domains and apply the DNS records Vercel displays at your registrar.
+## Local build
 
-The showcase loads without environment variables. Direct quote submission requires the two variables in the Google Sheets setup guide.
+```sh
+npm ci
+npm run build
+python3 -m http.server 8000 --directory dist
+```
 
-## Deploy using the Vercel CLI
+Open http://localhost:8000. Node.js 24 is configured for deployment.
 
-From this folder run `npx vercel`, then `npx vercel --prod` after linking the intended Vercel project.
+## Vercel
 
-## Verify locally
+Import `ambareesh1/classsprojects`, keep the repository root, Framework Preset **Other**, Install Command `npm ci`, Build Command `npm run build` and Output Directory `dist`. `vercel.json` includes these settings. No environment variables or database are required.
 
-Run `npm ci` and `npm run build`, then `npx serve dist`.
+## WhatsApp-first launch
 
-The ZIP includes all React source, the dependency lockfile, build script, images and static files. No ChatGPT hosting dependencies, credentials, Git history or node_modules are included.
+There are no contact forms, submission endpoints, accounts, checkout or Google Sheets submission integrations in this release. All project, kit, service and institutional enquiry actions open a prefilled WhatsApp conversation with **+91 98451 67856**. A visitor chooses when to send the message. Search and project filters operate in the browser.
 
-## Google Sheets enquiries
+Edit the `wa()` helper in `src/main.jsx` to change the business contact number. Keep the international number digits only in the WhatsApp URL.
 
-The quote form submits to a Vercel server function that forwards validated enquiries to Google Apps Script. Follow [the setup guide](integrations/google-sheets/SETUP.md) to deploy the provided script and configure the two private Vercel environment variables. Until configured, submission returns an honest setup-pending message; WhatsApp remains available.
+## Content and design
 
-WhatsApp number: +91 98451 67856.
+- React source: `src/main.jsx`, with an accessible project detail dialog and catalogue filters.
+- Stylesheet source: `src/styles.css`; the build copies it to `dist/style.css`.
+- HTML/metadata: `index.template.html`.
+- Original generated logo: `dist/assets/classs-logo-v2.png` (transparent PNG).
+- Favicon: `dist/assets/favicon.svg`.
+- Real representative board photography: `dist/assets/` and `dist/image-credits.html`.
 
-## Content
+This is an original static layout, not a purchased WordPress theme. Projects are clearly labelled as illustrative concepts. Final specifications, pricing, stock and delivery are discussed before a quote. Replace representative photographs with actual CLASSS builds as they become available.
 
-Based on the provided 19-page CLASSS Projects Developer Brief. Product photography is representative. Project concepts are labeled as illustrative; pricing, availability, lead time and delivery are enquiry-based. See `dist/image-credits.html` for credits.
+The logo was created with the built-in image-generation tool using this brief: an original horizontal CLASSS PROJECTS wordmark, charcoal lettering, an engineering-red segmented C with subtle circuit nodes, transparent background and no slogan. It is a raster PNG; editable vector artwork is not included.
 
-## Framework recommendation
+## Assets and build
 
-For a longer-lived multi-page marketing site, move these React components to Next.js with `output: 'export'`, dedicated project URLs and generated metadata. This temporary version uses a static React build to minimize infrastructure.
+The ESP32 photo is stored in numbered Base64 source parts for upload compatibility. The build restores it to `dist/assets/esp32.jpg`. Keep all parts in `assets-source/`.
 
-## Image asset storage
-
-The ESP32 photo is stored losslessly as numbered Base64 parts in `assets-source/` for upload compatibility. `npm run build` restores the original photo to `dist/assets/esp32.jpg` automatically. Keep all parts in the repository; no additional setup is required.
+No credentials, customer data or third-party theme files are needed for this launch. WordPress/WooCommerce can be implemented separately when live commerce and content administration are required.
