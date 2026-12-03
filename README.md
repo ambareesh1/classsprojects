@@ -1,6 +1,6 @@
 # CLASSS Projects — static launch website
 
-A custom React engineering-project catalogue with an original CLASSS logo, a light charcoal/red design and direct WhatsApp enquiries.
+A custom React engineering-project catalogue with an original CLASSS logo, a light navy/teal design and direct WhatsApp enquiries.
 
 ## Local build
 
@@ -27,13 +27,13 @@ Edit the `wa()` helper in `src/main.jsx` to change the business contact number. 
 - React source: `src/main.jsx`, with an accessible project detail dialog and catalogue filters.
 - Stylesheet source: `src/styles.css`; the build copies it to `dist/style.css`.
 - HTML/metadata: `index.template.html`.
-- Original generated logo: `dist/assets/classs-logo-v2.png` (transparent PNG).
+- Original generated logo: `dist/assets/classs-logo-navy-teal.png` (transparent PNG).
 - Favicon: `dist/assets/favicon.svg`.
 - Real representative board photography: `dist/assets/` and `dist/image-credits.html`.
 
 This is an original static layout, not a purchased WordPress theme. Projects are clearly labelled as illustrative concepts. Final specifications, pricing, stock and delivery are discussed before a quote. Replace representative photographs with actual CLASSS builds as they become available.
 
-The logo was created with the built-in image-generation tool using this brief: an original horizontal CLASSS PROJECTS wordmark, charcoal lettering, an engineering-red segmented C with subtle circuit nodes, transparent background and no slogan. It is a raster PNG; editable vector artwork is not included.
+The logo was created with the built-in image-generation tool using this brief: an original horizontal CLASSS PROJECTS wordmark, deep navy lettering, a deep-teal segmented C with subtle circuit nodes, transparent background and no slogan. It is a raster PNG; editable vector artwork is not included.
 
 ## Assets and build
 
